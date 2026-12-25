@@ -1,0 +1,89 @@
+[
+  {
+    "question": "How does David Gillespie say gas shortages are hurting Australian manufacturing?",
+    "chunk_ids": [
+      "uk.org.publicwhip/debate/2024-08-12.221.1#2",
+      "uk.org.publicwhip/debate/2024-09-12.110.1#0",
+      "uk.org.publicwhip/debate/2024-08-12.241.1#1",
+      "uk.org.publicwhip/lords/2025-11-04.215.1#2",
+      "uk.org.publicwhip/debate/2024-08-12.241.1#0"
+    ],
+    "answer": {
+      "found": true,
+      "sentences": [
+        {
+          "text": "On 12 August 2024, David Gillespie (National Party) said gas shortages are causing major shortages in the electricity market and in the manufacturing market, with 44 percent of manufacturing relying on gas, and that higher electricity prices and expensive gas are hurting manufacturers.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "text": "He warned that without gas Australia cannot make fertiliser, plastics or other manufactured goods, and that importing gas makes these products very expensive.",
+          "cites": [
+            1
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "question": "When is the Western Sydney International Airport expected to open to passengers?",
+    "chunk_ids": [
+      "uk.org.publicwhip/debate/2026-09-07.130.2#0",
+      "uk.org.publicwhip/debate/2026-05-26.119.2#1",
+      "uk.org.publicwhip/debate/2026-10-15.91.1#0",
+      "uk.org.publicwhip/debate/2024-06-03.215.2#2",
+      "uk.org.publicwhip/debate/2024-06-03.215.2#0"
+    ],
+    "answer": {
+      "found": true,
+      "sentences": [
+        {
+          "text": "On 26 May 2026, Anne Stanley (Australian Labor Party) said the Western Sydney International (Nancy‑Bird Walton) Airport \"will open to passengers later in the year\".",
+          "cites": [
+            2
+          ]
+        },
+        {
+          "text": "On 15 October 2026, Ms Catherine Fiona King (Australian Labor Party) announced that \"Next Sunday, the Western Sydney international airport will open and the first passenger flight will take off\".",
+          "cites": [
+            3
+          ]
+        },
+        {
+          "text": "On 3 June 2024, Anne Stanley (Australian Labor Party) noted that the airport is \"on track to open in 2026\".",
+          "cites": [
+            4
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "question": "What steps is the government taking to improve soft-plastic recycling at supermarkets?",
+    "chunk_ids": [
+      "uk.org.publicwhip/debate/2024-11-25.77.1#0",
+      "uk.org.publicwhip/debate/2024-11-25.76.3#0",
+      "uk.org.publicwhip/debate/2026-06-29.151.1#2",
+      "uk.org.publicwhip/debate/2026-06-29.152.1#2",
+      "uk.org.publicwhip/debate/2026-06-29.152.1#1"
+    ],
+    "answer": {
+      "found": true,
+      "sentences": [
+        {
+          "text": "The government is rolling out soft‑plastic collection again by opening new soft‑plastics‑recycling facilities – one of 60 already opened as part of a billion‑dollar investment in upgrading recycling infrastructure – and is working with state and territory governments on packaging regulation, including higher recycled‑content requirements and restrictions on harmful chemicals such as PFAS.",
+          "cites": [
+            1
+          ]
+        },
+        {
+          "text": "It has also established the Recycling Modernisation Fund, investing over $200 million in 61 projects and supporting soft‑plastic recycling trials in more than 700 supermarkets nationwide, with plans to expand the service as processing capacity grows.",
+          "cites": [
+            5
+          ]
+        }
+      ]
+    }
+  }
+]

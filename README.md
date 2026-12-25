@@ -16,7 +16,7 @@ The project also measures how well this works, because a confident wrong answer 
 
 1. **Ingest** (`ingest.py`): parses OpenAustralia's Hansard XML into 134,710 passages of up to 300 words, each with speaker, party, date and a link to the source.
 2. **Search** (`search.py`): combines BM25 and `bge-small-en-v1.5` embeddings with reciprocal rank fusion, then reranks the top 30 with a cross-encoder.
-3. **Answer** (`answer.py`): `gpt-oss-120b` on Groq writes 1-4 sentences from the top 5 passages only, citing each sentence, or refuses.
+3. **Answer** (`answer.py`): `gpt-oss-120b` on Groq writes 1-4 sentences from the top 5 passages only, citing each sentence, or refuses. The three example questions use saved answers (`examples.json`), so they work even when the free Groq limit is used up.
 4. **Evaluate** (`evalset.py`, `evaluate.py`): tests search and answers on 149 questions. Results are in `eval/`.
 
 ## Results

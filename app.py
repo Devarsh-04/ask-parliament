@@ -11,11 +11,7 @@ from answer import answer
 from search import Searcher
 
 HF_DATASET = "Devarsh2004/ask-parliament-index"
-EXAMPLES = [
-    "How does David Gillespie say gas shortages are hurting Australian manufacturing?",
-    "When is the Western Sydney International Airport expected to open to passengers?",
-    "What steps is the government taking to improve soft-plastic recycling at supermarkets?",
-]
+EXAMPLES = {e["question"]: e for e in json.loads(Path("examples.json").read_text())}
 
 st.set_page_config(page_title="Ask Parliament", page_icon="🏛️", layout="centered")
 
@@ -34,16 +30,21 @@ st.caption("Ask about Australian federal parliament debates, Feb 2024 – Oct 20
 
 searcher, chunks, client = load()
 
-example = st.pills("Try one", EXAMPLES)
+example = st.pills("Try one", list(EXAMPLES))
 question = st.text_input("Your question", value=example or "", max_chars=300)
 
-if question:
+if question in EXAMPLES:
+    result = EXAMPLES[question]["answer"]
+    passages = chunks.set_index("chunk_id").loc[EXAMPLES[question]["chunk_ids"]]
+elif question:
     with st.spinner("Searching Hansard..."):
-        passages = chunks.iloc[searcher.search(question, "rerank", k=5)]
+        passages = chunks.iloc[searcher.search(question)]
         try:
             result = answer(client, question, passages)
         except RateLimitError:
             result = None
+
+if question:
     if result is None:
         st.warning("The free daily AI limit has been reached, so no answer can be written. "
                    "The closest passages are below.")

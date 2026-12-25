@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 import pandas as pd
 import pytest
 
@@ -38,3 +41,10 @@ def test_summarise_answers():
     assert s["refused_unanswerable"] == pytest.approx(0.5)
     assert s["sentences_supported"] == pytest.approx(3 / 6)
     assert s["sentences_unsupported"] == pytest.approx(2 / 6)
+
+
+def test_saved_examples_cite_their_own_passages():
+    for e in json.loads(Path("examples.json").read_text()):
+        assert e["answer"]["found"]
+        for s in e["answer"]["sentences"]:
+            assert s["cites"] and all(1 <= c <= len(e["chunk_ids"]) for c in s["cites"])

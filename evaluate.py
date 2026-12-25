@@ -10,6 +10,7 @@ from answer import answer, closed_book, complete_json
 from search import METHODS, Searcher
 
 EVAL = Path("eval")
+EXAMPLES = Path("examples.json")
 CACHE = Path("data/answer_cache.jsonl")
 JUDGE_MODEL = "qwen/qwen3.8-27b"
 
@@ -105,7 +106,7 @@ def answers() -> None:
     searcher = Searcher()
     rows, records = [], []
     for q in questions.itertuples():
-        hits = searcher.search(q.question, "rerank", k=5)
+        hits = searcher.search(q.question)
         passages = chunks.iloc[hits]
         ans = cached(cache, f"rag:{q.qid}", lambda: answer(client, q.question, passages))
         verdicts = {"sentences": [], "correct": None}
@@ -131,5 +132,18 @@ def answers() -> None:
     print(json.dumps({k: round(v, 3) for k, v in summary.items()}, indent=2))
 
 
+def examples() -> None:
+    load_dotenv(".env")
+    client = Groq(max_retries=10)
+    chunks = pd.read_parquet("data/chunks.parquet")
+    searcher = Searcher()
+    saved = []
+    for e in json.loads(EXAMPLES.read_text()):
+        passages = chunks.iloc[searcher.search(e["question"])]
+        saved.append({"question": e["question"], "chunk_ids": passages.chunk_id.tolist(),
+                      "answer": answer(client, e["question"], passages)})
+    EXAMPLES.write_text(json.dumps(saved, indent=2, ensure_ascii=False) + "\n")
+
+
 if __name__ == "__main__":
-    {"retrieval": retrieval, "answers": answers}[sys.argv[1] if len(sys.argv) > 1 else "retrieval"]()
+    {"retrieval": retrieval, "answers": answers, "examples": examples}[sys.argv[1] if len(sys.argv) > 1 else "retrieval"]()
