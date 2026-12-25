@@ -6,6 +6,10 @@ Ask questions about Australian federal parliament debates (Hansard, February 202
 
 **Try it: [btn3a7fez2hnpm4mgnqclg.streamlit.app](https://btn3a7fez2hnpm4mgnqclg.streamlit.app/)**
 
+If the app is asleep, click the wake button. It takes 1-2 minutes to start.
+
+![Ask Parliament answering a question about Western Sydney airport, with cited sources](docs/screenshot.jpg)
+
 The project also measures how well this works, because a confident wrong answer about what a politician said is worse than no answer.
 
 ## How it works
